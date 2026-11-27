@@ -1,9 +1,12 @@
 name: WorkBuddy Daily Checkin
 on:
   schedule:
-    # 鍖椾含鏃堕棿 07:07 = UTC 23:07銆備富绛惧埌鏃堕棿锛堟棭涓?7 鐐癸級銆傝翰寮€鏁寸偣銆?    - cron: "7 23 * * *"
-    # 鍖椾含鏃堕棿 12:23 = UTC 04:23銆傚悓涓€澶╄ˉ璺戯紱宸茬鍒颁細璺宠繃棰嗗彇锛屼粛浼氬厬鎹㈣繛鐧诲鍔便€?    - cron: "23 4 * * *"
-    # 鍖椾含鏃堕棿 20:41 = UTC 12:41銆傚墠涓ゆЫ琚涪鎺夋椂锛屽綋澶╂櫄涓婂啀棰嗕竴娆°€傛椿璺冨湴鍥惧摢涓€妲藉厛鐪嬪埌绌烘牸锛屽氨鐢遍偅涓€妲界偣浜€?    - cron: "41 12 * * *"
+    # Beijing 07:07 = UTC 23:07 (main checkin, avoid exact hour)
+    - cron: "7 23 * * *"
+    # Beijing 12:23 = UTC 04:23 (same-day retry)
+    - cron: "23 4 * * *"
+    # Beijing 20:41 = UTC 12:41 (evening fallback)
+    - cron: "41 12 * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,5 +28,5 @@ jobs:
           WORKBUDDY_UID: ${{ secrets.WORKBUDDY_UID }}
           WORKBUDDY_DOMAIN: ${{ secrets.WORKBUDDY_DOMAIN }}
           WORKBUDDY_ENTERPRISE_ID: ${{ secrets.WORKBUDDY_ENTERPRISE_ID }}
-          # 鍒汉涔熻兘鐪嬪埌浠撳簱鏃朵繚鎸佷负绌恒€傚彧鏈夎嚜宸辫兘鐪嬬殑浠撳簱锛屾兂鍦ㄦ棩蹇楅噷鐪嬭处鎴锋€婚鏃讹紝鎶?Actions Variable 璁句负 1銆?          WORKBUDDY_SHOW_BALANCE: ${{ vars.WORKBUDDY_SHOW_BALANCE }}
+          WORKBUDDY_SHOW_BALANCE: ${{ vars.WORKBUDDY_SHOW_BALANCE }}
         run: python scripts/checkin.py
